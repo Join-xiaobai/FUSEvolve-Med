@@ -1,0 +1,56 @@
+policy:
+  open_access_only: true
+  patient_level_splits_mandatory: true
+  seeds: [42, 123, 2026, 777, 999]
+
+cohorts:
+  ucsf_pdgm:
+    name: "UCSF-PDGM (Preoperative Diffuse Glioma MRI)"
+    official_repository: "The Cancer Imaging Archive (TCIA)"
+    official_url: "https://doi.org/10.7937/tcia.bdgf-8v37"
+    license: "CC BY 4.0"
+    cohort_size: "495 multi-sequence patients (with 202 BraTS21-non-overlapping cases)"
+    modalities: ["3D T1", "3D T1c", "3D T2", "3D FLAIR", "Clinical tabular metadata"]
+    task: "3D multi-compartment glioma segmentation (WT / TC / ET) and reliability calibration"
+    spacing_mm: 1.5
+    split_protocol: "Patient-level 60/20/20 (train / gate_val / test) across 5 seeds"
+    split_manifest: "splits/ucsf_pdgm_splits_5seed.json"
+
+  isles_2022:
+    name: "ISLES 2022 (Multi-Center Acute Ischemic Stroke MRI)"
+    official_repository: "Zenodo"
+    official_url: "https://zenodo.org/records/7153326"
+    doi: "https://doi.org/10.5281/zenodo.7153326"
+    license: "CC BY 4.0"
+    cohort_size: "250 public training cases"
+    modalities: ["3D DWI", "3D ADC", "3D FLAIR"]
+    task: "3D ischemic stroke lesion segmentation under modality dropout, noise, and slice-thickness shift"
+    spacing_mm: 1.5
+    split_protocol: "5-seed Random 60/20/20 + cross-protocol isotropic-to-thick-slice OOD split (n=54)"
+    split_generator: "scripts/prepare_isles2022.py --iso-mm 1.5 --out-subdir preprocessed_1p5mm --splits-name splits_5seed.json --five-seeds"
+
+  bus_bra_uclm:
+    name: "BUS-BRA & BUS-UCLM (Multi-Scanner Breast Ultrasound)"
+    official_repositories:
+      bus_bra: "https://zenodo.org/records/8231412"
+      bus_uclm: "https://data.mendeley.com/datasets/7fvgj4jsp7/3"
+    dois:
+      bus_bra: "https://doi.org/10.5281/zenodo.8231412"
+      bus_uclm: "https://doi.org/10.17632/7fvgj4jsp7.3"
+    license: "CC BY 4.0"
+    cohort_size: "1,875 scans (BUS-BRA, 1,064 patients) + 683 scans (BUS-UCLM, 38 patients)"
+    modalities: ["2D Ultrasound", "BI-RADS / clinical descriptors"]
+    task: "4-stage continual cross-scanner adaptation, autonomous Rewire-to-Expand escalation, and poisoned-batch rollback"
+    image_size: [256, 256]
+    split_protocol: "Patient-level 5-seed splits across 3 domain-order permutations"
+    split_generator: "scripts/prepare_us_2d.py --project-root . --size 256"
+
+  ixi:
+    name: "IXI Brain MRI (Multi-Hospital Unlabeled Cohort)"
+    official_repository: "Biomedical Image Analysis Group, Imperial College London"
+    official_url: "https://brain-development.org/ixi-dataset/"
+    license: "CC BY-SA 3.0"
+    cohort_size: "577 matched multi-sequence subjects across 3 hospitals (Guys, HH, IOP)"
+    modalities: ["3D T1", "3D T2", "3D PD"]
+    task: "Leave-One-Hospital-Out (LOHO) label-free reliability and low-pass alignment profiler audit"
+    split_protocol: "3-fold Leave-One-Hospital-Out (Guys, HH, IOP)"

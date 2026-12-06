@@ -1,0 +1,45 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets, checkpoints, and experiment outputs
+data/
+experiments/
+external_baselines/
+checkpoints/
+outputs/
+logs/
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.npy
+*.nii
+*.nii.gz
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
