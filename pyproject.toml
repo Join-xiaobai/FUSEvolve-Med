@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fusevolve-med"
 version = "1.0.0"
-description = "Reliability- and Conflict-Driven Autonomous Evolution of Multimodal Fusion Topologies for Adaptive Medical Foundation Models"
+description = "Reliability- and Conflict-Driven Autonomous Evolution of Multimodal Fusion Topologies for Adaptive Medical Image Segmentation"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

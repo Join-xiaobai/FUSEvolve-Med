@@ -1,6 +1,6 @@
 # FUSEvolve-Med
 
-**Reliability- and Conflict-Driven Autonomous Evolution of Multimodal Fusion Topologies for Adaptive Medical Foundation Models**
+**Reliability- and Conflict-Driven Autonomous Evolution of Multimodal Fusion Topologies for Adaptive Medical Image Segmentation**
 
 FUSEvolve-Med is a PyTorch framework for trustworthy, self-evolving multimodal medical image fusion. Rather than relying on static fusion graphs or scalar gating, FUSEvolve-Med extracts label-free physical and evidential control signals at test time to dynamically select pairwise fusion operators, and governs continual cross-scanner adaptation with a constrained statistical validation gate.
 
