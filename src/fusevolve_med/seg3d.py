@@ -62,7 +62,7 @@ class ModalityAdapter3D(nn.Module):
 
 
 class SharedEncoder3D(nn.Module):
-    """Shared 3D foundation-style encoder with per-modality lightweight adapters."""
+    """Shared 3D multi-scale encoder with per-modality lightweight adapters."""
 
     def __init__(self, base_ch: int = 16, adapter_rank: int = 8) -> None:
         super().__init__()

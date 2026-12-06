@@ -22,7 +22,7 @@ from .topology_controller import FusionTopologyController, TopologyDecision
 
 
 class SharedSpatialPatchEncoder3D(nn.Module):
-    """Lightweight shared 3D patchified foundation-style encoder with per-modality low-rank adapter."""
+    """Lightweight shared 3D patchified multi-scale encoder with per-modality low-rank adapter."""
 
     def __init__(self, embed_dim: int = 64, patch_size: int = 4, lora_rank: int = 8) -> None:
         super().__init__()
