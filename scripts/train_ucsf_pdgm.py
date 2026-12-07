@@ -401,6 +401,7 @@ def main() -> None:
     parser.add_argument("--sparsity-weight", type=float, default=0.02)
     parser.add_argument("--no-lpf", action="store_true", help="Ablation: disable LPF smoothing in alignment profiler (raw gradient)")
     parser.add_argument("--no-semantic-prompt", action="store_true", help="Ablation: mask out Semantic Prompt operator (o=3)")
+    parser.add_argument("--no-conflict-aware", action="store_true", help="Ablation: disable Conflict-Aware Fusion (o=4 and conflict-damped Dempster combination)")
     parser.add_argument("--no-topology", action="store_true", help="Ablation: bypass sparse topology controller / operator bank")
     parser.add_argument("--clinical-mode", choices=["semantic_prompt", "none", "early_concat"], default="semantic_prompt")
     parser.add_argument("--no-amp", action="store_true", help="Force pure fp32 for full 23-bit mantissa precision")
@@ -444,6 +445,7 @@ def main() -> None:
         rel_floor=args.rel_floor,
         use_lpf=not args.no_lpf,
         disable_semantic_prompt=args.no_semantic_prompt,
+        disable_conflict_aware=args.no_conflict_aware,
         disable_topology=args.no_topology,
         clinical_mode=args.clinical_mode,
     ).to(device)

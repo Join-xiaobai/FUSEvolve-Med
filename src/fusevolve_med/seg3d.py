@@ -182,6 +182,7 @@ class FUSEvolveSeg3D(nn.Module):
         rel_floor: float = 0.65,
         use_lpf: bool = True,
         disable_semantic_prompt: bool = False,
+        disable_conflict_aware: bool = False,
         disable_topology: bool = False,
         clinical_mode: str = "semantic_prompt",
     ) -> None:
@@ -197,6 +198,7 @@ class FUSEvolveSeg3D(nn.Module):
         self.rel_floor = float(rel_floor)
         self.use_lpf = bool(use_lpf)
         self.disable_semantic_prompt = bool(disable_semantic_prompt)
+        self.disable_conflict_aware = bool(disable_conflict_aware)
         self.disable_topology = bool(disable_topology)
         self.clinical_mode = str(clinical_mode)
         self.encoder = SharedEncoder3D(base_ch=base_ch, adapter_rank=adapter_rank)
@@ -235,6 +237,7 @@ class FUSEvolveSeg3D(nn.Module):
             context_dim=context_dim,
             hidden_dim=32,
             disable_semantic_prompt=self.disable_semantic_prompt,
+            disable_conflict_aware=self.disable_conflict_aware,
         )
 
     def forward(
@@ -497,9 +500,13 @@ class FUSEvolveSeg3D(nn.Module):
                 b_al, u_al = contextual_discount(b_cl, u_cl, eff_disc)
                 ev_b_list.append(b_al)
                 ev_u_list.append(u_al)
-            fb_cl, fu_cl, _ = conflict_aware_evidential_fuse(
-                ev_b_list, ev_u_list, reliabilities=None, conflict_damping=self.conflict_damping
-            )
+            if self.disable_conflict_aware:
+                fb_cl = torch.stack(ev_b_list, dim=0).mean(dim=0)
+                fu_cl = torch.stack(ev_u_list, dim=0).mean(dim=0)
+            else:
+                fb_cl, fu_cl, _ = conflict_aware_evidential_fuse(
+                    ev_b_list, ev_u_list, reliabilities=None, conflict_damping=self.conflict_damping
+                )
             fb, fu = _channels_last_to_voxel(fb_cl, fu_cl)
             if topology is not None:
                 div_loss = topology.diversity_loss if topology.diversity_loss is not None else torch.tensor(0.0, device=device)

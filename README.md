@@ -29,7 +29,7 @@ FUSEvolve-Med is a PyTorch framework for trustworthy, self-evolving multimodal m
 
 | Benchmark | Protocol / Task | Key FUSEvolve-Med Metrics |
 | :--- | :--- | :--- |
-| **UCSF-PDGM** ($N=495$) | 3D multi-sequence MRI (`T1/T1c/T2/FLAIR`) + clinical metadata across 7 clean/degraded regimes | 7-regime Dice **0.7611**, Clean ECE **0.0052**, AURC **0.0011**, **56.3%** degraded fusion-graph FLOPs reduction, **100.0%** `Noise-T1c` pruning, **95.6%** `Misalign-FLAIR` reliability-gated switching |
+| **UCSF-PDGM** ($N=495$) | 3D multi-sequence MRI (`T1/T1c/T2/FLAIR`) + clinical metadata across 7 clean/degraded regimes | 7-regime Dice **0.7611**, 5-seed Clean ECE **0.0057** (7-regime **0.0087**), AURC **0.0011**, **56.3%** degraded fusion-graph FLOPs reduction, **100.0%** `Noise-T1c` pruning |
 | **ISLES 2022** ($N=250$) | 3D multi-center stroke MRI (`DWI/ADC/FLAIR`), 5-seed Random ($N=250$) & thick-slice OOD ($n=54$) | Random 6-regime Dice **0.6039** ($p \le 1.33 \times 10^{-6}$ vs. all unified baselines), `Drop-DWI` **0.4773**, HD95 **22.70 mm**, AURC **0.0005**; OOD `Drop-DWI` **0.5532** & AURC **0.0003** |
 | **BUS-BRA / BUS-UCLM** | 4-stage continual cross-scanner 2D ultrasound (3 domain orders $\times$ 5 seeds, source-free Mode A) | Post-pollution AP **0.6984**, AF **0.0076**, **15/15 (100%)** zero-damage poisoned-batch rollbacks; outperforms `w/o Rewire-to-Expand` ($p = 0.0143$) and bounded replay Mode B on 7/7 metrics |
 | **IXI** ($N=577$) | Unlabeled 3-hospital (`Guys/HH/IOP`) Leave-One-Hospital-Out profiler audit | Label-free noise detection & noise-vs.-misalignment disentanglement across unseen scanners |
@@ -63,6 +63,10 @@ FUSEvolve-Med/
 │   ├── train_gate0_isles2022.py              # ISLES 2022 Random & thick-slice OOD runner
 │   ├── train_us_continual.py                 # 4-stage continual ultrasound runner (Mode A / B / baselines)
 │   ├── eval_e4_ixi_loho.py                   # IXI-577 Leave-One-Hospital-Out profiler audit
+│   ├── eval_lpf_alignment_validation.py      # Low-pass alignment physical validation across IXI & ISLES
+│   ├── eval_ucsf_lpf_zeroshot.py             # Zero-shot unseen-noise & elastic/rigid misalignment audit
+│   ├── eval_ucsf_calibration_fg_classwise.py # Foreground-ROI and per-class 15-bin ECE & AURC audit
+│   ├── eval_us_continual_safety.py           # 5-seed continual-learning safety stress suite (8 scenarios)
 │   ├── train_official_huang2025_ucsf.py      # External reference track: Deep Evidential Fusion wrapper
 │   ├── eval_official_medsegx_ucsf.py         # External reference track: MedSegX wrapper
 │   ├── extract_e5_ucsf_interpret.py          # Pairwise operator & reliability interpretability extraction

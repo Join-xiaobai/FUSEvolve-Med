@@ -39,6 +39,7 @@ class FusionTopologyController(nn.Module):
         gumbel_tau: float = 1.0,
         target_active_ratio: float = 0.75,
         disable_semantic_prompt: bool = False,
+        disable_conflict_aware: bool = False,
     ) -> None:
         super().__init__()
         self.num_operators = num_operators
@@ -46,6 +47,7 @@ class FusionTopologyController(nn.Module):
         self.gumbel_tau = gumbel_tau
         self.target_active_ratio = target_active_ratio
         self.disable_semantic_prompt = bool(disable_semantic_prompt)
+        self.disable_conflict_aware = bool(disable_conflict_aware)
         self.edge_in_dim = 7 + context_dim
         self.policy_net = nn.Sequential(
             nn.Linear(self.edge_in_dim, hidden_dim),
@@ -118,7 +120,7 @@ class FusionTopologyController(nn.Module):
                 rel_i = reliabilities[m_i]
                 rel_j = reliabilities[m_j]
                 align_ij = alignments[pair]
-                conf_ij = conflicts[pair]
+                conf_ij = torch.zeros_like(conflicts[pair]) if self.disable_conflict_aware else conflicts[pair]
                 comp_ij = complementarities[pair]
 
                 edge_feat = torch.cat(
@@ -140,6 +142,9 @@ class FusionTopologyController(nn.Module):
                 if self.disable_semantic_prompt:
                     logits = logits.clone()
                     logits[:, FusionOperatorId.SEMANTIC_PROMPT] = -1e4
+                if self.disable_conflict_aware:
+                    logits = logits.clone()
+                    logits[:, FusionOperatorId.EVIDENTIAL_LATE] = -1e4
                 op_logits[pair] = logits
                 soft_probs = F.softmax(logits / max(active_tau, 0.25), dim=-1)
                 soft_prob_list.append(soft_probs)
